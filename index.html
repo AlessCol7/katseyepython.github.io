@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KatsEye Python Academy 🎵</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Nunito:wght@400;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #07050f;
+  --void2: #0e0a1a;
+  --card: #130f22;
+  --card2: #0f0b1c;
+  --violet: #7c3aed;
+  --purple: #a855f7;
+  --lavender: #c4b5fd;
+  --sky: #38bdf8;
+  --cyan: #22d3ee;
+  --lime: #a3e635;
+  --gold: #fbbf24;
+  --amber: #f59e0b;
+  --coral: #fb7185;
+  --white: #f0edff;
+  --muted: #7c6a9e;
+  --border: rgba(168,85,247,0.18);
+  --text: #e2d9f3;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--void);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND MESH */
+body::before {
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 10%, rgba(124,58,237,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 35% at 90% 85%, rgba(56,189,248,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 35% 25% at 55% 45%, rgba(163,230,53,0.05) 0%, transparent 50%);
+  pointer-events:none;z-index:0;
+  animation: meshPulse 8s ease-in-out infinite;
+}
+@keyframes meshPulse{0%,100%{opacity:1}50%{opacity:.75}}
+
+/* STAR PARTICLES */
+.star{position:fixed;border-radius:50%;pointer-events:none;z-index:0;background:white;animation:twinkle ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.8)}50%{opacity:.6;transform:scale(1.1)}}
+
+.container{max-width:880px;margin:0 auto;padding:20px;position:relative;z-index:1;}
+
+/* ── HUD ── */
+.hud {
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,5,15,0.97);
+  border-bottom:2px solid var(--violet);
+  padding:10px 24px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  backdrop-filter:blur(16px);
+  box-shadow:0 4px 30px rgba(124,58,237,0.25);
+}
+.hud-logo {
+  font-family:'Syne',sans-serif;
+  font-size:15px;font-weight:900;letter-spacing:2px;
+  background:linear-gradient(90deg,var(--lavender),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  flex:1;
+}
+.hud-pill {
+  display:flex;align-items:center;gap:5px;
+  background:rgba(124,58,237,0.1);
+  border:1px solid rgba(124,58,237,0.25);
+  border-radius:20px;padding:4px 12px;
+  font-size:12px;font-weight:800;
+}
+.val{color:var(--gold);font-family:'DM Mono',monospace;}
+.lives-val{color:var(--coral);font-size:13px;}
+
+.xp-bar-wrap{width:100%;height:5px;background:rgba(255,255,255,0.07);border-radius:10px;overflow:hidden;}
+.xp-bar{height:100%;background:linear-gradient(90deg,var(--violet),var(--purple),var(--cyan));border-radius:10px;transition:width .5s cubic-bezier(.4,2,.6,1);box-shadow:0 0 10px var(--purple);}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:52px 20px 32px;animation:fadeUp .9s ease both;}
+.ep-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+.band-name{
+  font-family:'Syne',sans-serif;font-weight:900;
+  font-size:clamp(44px,10vw,90px);letter-spacing:4px;line-height:1;
+  background:linear-gradient(135deg,var(--white) 0%,var(--lavender) 40%,var(--cyan) 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 30px rgba(168,85,247,0.4));
+}
+.band-sub{font-family:'Syne',sans-serif;font-size:14px;letter-spacing:6px;color:var(--muted);margin-top:6px;text-transform:uppercase;}
+
+.member-strip {
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin:26px 0;
+}
+.m-chip {
+  background:linear-gradient(135deg,var(--card),var(--card2));
+  border:1px solid var(--border);
+  border-radius:40px;padding:8px 18px;
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;
+  color:var(--lavender);transition:all .2s;
+  display:flex;align-items:center;gap:8px;
+}
+.m-chip:hover{border-color:var(--purple);transform:translateY(-2px);box-shadow:0 4px 16px rgba(168,85,247,0.2);}
+
+.intro-box {
+  background:linear-gradient(135deg,rgba(19,15,34,.95),rgba(15,11,28,.95));
+  border:1px solid rgba(168,85,247,0.22);
+  border-radius:20px;padding:24px 28px;margin-top:24px;
+  text-align:left;font-size:15px;line-height:1.8;
+  box-shadow:0 8px 40px rgba(124,58,237,0.1);
+}
+
+/* ── PROGRESS MAP ── */
+.progress-map{display:flex;align-items:center;justify-content:center;gap:0;margin:28px 0;flex-wrap:wrap;}
+.prog-node{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.prog-circle{
+  width:46px;height:46px;border-radius:50%;
+  border:1.5px solid rgba(168,85,247,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  color:var(--muted);transition:all .4s;
+}
+.prog-circle.done{background:rgba(168,85,247,0.15);border-color:var(--purple);color:var(--purple);}
+.prog-circle.current{background:linear-gradient(135deg,var(--violet),var(--purple));border-color:var(--purple);color:#fff;animation:purPulse 1.3s ease-in-out infinite;}
+.prog-label{font-size:9px;color:var(--muted);font-weight:800;text-align:center;max-width:60px;letter-spacing:.5px;text-transform:uppercase;}
+.prog-line{width:24px;height:2px;background:rgba(168,85,247,0.1);margin-top:-22px;transition:background .4s;}
+.prog-line.done{background:var(--purple);}
+
+/* ── LEVEL BADGE ── */
+.level-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(168,85,247,0.06);border:1px solid;
+  border-radius:30px;padding:7px 20px;
+  font-size:11px;font-weight:900;margin:28px 0 10px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  font-family:'Syne',sans-serif;
+}
+.bv{border-color:rgba(168,85,247,.4);color:var(--purple);}
+.bc{border-color:rgba(56,189,248,.4);color:var(--sky);}
+.bl{border-color:rgba(163,230,53,.4);color:var(--lime);}
+.bg{border-color:rgba(251,191,36,.4);color:var(--gold);}
+.br{border-color:rgba(251,113,133,.4);color:var(--coral);}
+.bw{border-color:rgba(240,237,255,.3);color:var(--white);}
+
+/* ── CARD ── */
+.card{
+  background:linear-gradient(135deg,var(--card),var(--card2));
+  border:1px solid var(--border);border-radius:18px;
+  padding:24px;margin:14px 0;animation:fadeUp .4s ease;
+  box-shadow:0 6px 30px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.card h2{
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:800;letter-spacing:1px;
+  margin-bottom:14px;display:flex;align-items:center;gap:10px;
+  color:var(--lavender);
+}
+.card p{line-height:1.8;font-size:15px;}
+
+/* ── CODE BLOCK ── */
+.code-block{
+  background:#050310;
+  border:1px solid rgba(168,85,247,0.15);
+  border-left:3px solid var(--purple);
+  border-radius:12px;padding:16px 20px;
+  font-family:'DM Mono',monospace;font-size:14px;line-height:1.95;
+  margin:14px 0;overflow-x:auto;
+}
+.kw {color:#c084fc;}
+.fn {color:var(--cyan);}
+.fn2{color:var(--lime);}
+.str{color:var(--gold);}
+.num{color:#818cf8;}
+.cm {color:#3d2d60;font-style:italic;}
+.var{color:#86efac;}
+.op {color:var(--coral);}
+.out{color:#86efac;}
+.ret{color:var(--sky);font-weight:500;}
+.param{color:var(--amber);}
+.def{color:var(--purple);font-weight:700;}
+
+.code-label{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-family:'DM Mono',monospace;}
+
+/* ── ATTENTION BANNER ── */
+.attention{
+  background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(168,85,247,0.08));
+  border:2px solid rgba(251,191,36,0.3);border-radius:14px;
+  padding:16px 20px;margin:14px 0;
+  font-size:15px;font-weight:800;line-height:1.7;
+  position:relative;
+}
+.attention::before{
+  content:'👀 READ THIS';position:absolute;top:-11px;left:16px;
+  background:var(--void);padding:0 10px;
+  font-size:10px;letter-spacing:2px;color:var(--gold);
+  font-family:'Syne',sans-serif;font-weight:900;
+}
+
+/* ── CALLOUT ── */
+.callout{border-radius:12px;padding:13px 18px;margin:12px 0;font-size:14px;line-height:1.7;}
+.callout.info  {background:rgba(56,189,248,0.07);border-left:3px solid var(--sky);}
+.callout.tip   {background:rgba(163,230,53,0.07);border-left:3px solid var(--lime);color:#d4f08a;}
+.callout.warn  {background:rgba(251,191,36,0.07);border-left:3px solid var(--gold);color:#fde68a;}
+.callout.vibe  {background:rgba(168,85,247,0.07);border-left:3px solid var(--purple);color:var(--lavender);}
+.callout.coral {background:rgba(251,113,133,0.07);border-left:3px solid var(--coral);color:#fda4af;}
+
+/* ── MISSION ── */
+.mission{
+  border:1.5px dashed rgba(163,230,53,0.35);border-radius:18px;
+  padding:22px;margin:14px 0;background:rgba(163,230,53,0.02);
+  position:relative;
+}
+.mission::before{
+  content:'⚡ MISSION';position:absolute;top:-11px;left:18px;
+  background:var(--void);padding:0 10px;
+  font-size:10px;font-weight:900;letter-spacing:2px;
+  color:var(--lime);text-shadow:0 0 10px rgba(163,230,53,.5);
+  font-family:'Syne',sans-serif;
+}
+.mission p{font-size:15px;line-height:1.8;}
+
+.hint-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:transparent;border:1px solid rgba(163,230,53,0.3);
+  color:var(--muted);border-radius:20px;padding:5px 14px;
+  font-size:12px;font-weight:800;cursor:pointer;margin-top:12px;
+  transition:all .2s;font-family:'Nunito',sans-serif;
+}
+.hint-btn:hover{border-color:var(--lime);color:var(--lime);}
+.hint-content{display:none;margin-top:12px;background:rgba(163,230,53,0.05);border:1px solid rgba(163,230,53,0.2);border-radius:10px;padding:12px 16px;font-size:14px;color:#d4f08a;line-height:1.7;}
+.hint-content.visible{display:block;animation:fadeUp .3s ease;}
+
+/* ── QUIZ ── */
+.quiz-box{
+  border:1px solid rgba(168,85,247,0.3);border-radius:18px;
+  padding:22px;margin:14px 0;background:rgba(168,85,247,0.04);
+  position:relative;
+}
+.quiz-box::before{
+  content:'🎵 QUIZ DROP';position:absolute;top:-11px;left:18px;
+  background:var(--void);padding:0 10px;
+  font-size:10px;font-weight:900;letter-spacing:2px;
+  color:var(--purple);font-family:'Syne',sans-serif;
+}
+.quiz-question{font-size:15px;font-weight:800;margin-bottom:16px;line-height:1.6;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:500px){.quiz-options{grid-template-columns:1fr;}}
+.quiz-option{
+  background:rgba(255,255,255,0.03);border:1.5px solid rgba(168,85,247,0.12);
+  border-radius:12px;padding:12px 16px;cursor:pointer;
+  font-size:14px;font-weight:700;transition:all .15s;
+  text-align:left;font-family:'Nunito',sans-serif;color:var(--text);
+}
+.quiz-option:hover:not(:disabled){border-color:var(--purple);background:rgba(168,85,247,0.1);transform:translateY(-1px);}
+.quiz-option.correct{border-color:var(--lime);background:rgba(163,230,53,0.1);color:var(--lime);}
+.quiz-option.wrong{border-color:var(--coral);background:rgba(251,113,133,0.1);color:var(--coral);}
+.quiz-option:disabled{cursor:default;}
+.quiz-feedback{margin-top:14px;font-size:14px;font-weight:800;display:none;line-height:1.6;}
+.quiz-feedback.show{display:block;animation:popIn .3s ease;}
+.quiz-feedback.ok{color:var(--lime);}
+.quiz-feedback.fail{color:var(--coral);}
+.xp-burst{display:inline-block;background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff;font-weight:800;font-size:11px;border-radius:20px;padding:2px 10px;margin-left:8px;font-family:'DM Mono',monospace;animation:popIn .3s ease;}
+
+/* ── MINI CHALLENGE ── */
+.mini-challenge{
+  border:1.5px solid rgba(56,189,248,0.3);border-radius:14px;
+  padding:18px 20px;margin:14px 0;background:rgba(56,189,248,0.04);
+  position:relative;
+}
+.mini-challenge::before{
+  content:'⚡ QUICK FIRE';position:absolute;top:-11px;left:18px;
+  background:var(--void);padding:0 10px;
+  font-size:10px;font-weight:900;letter-spacing:2px;
+  color:var(--sky);font-family:'Syne',sans-serif;
+}
+
+/* ── DRAG DROP ── */
+.drag-bank{display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:rgba(168,85,247,0.03);border-radius:12px;margin:12px 0;min-height:50px;}
+.drag-chip{background:var(--card2);border:1px solid rgba(168,85,247,0.25);border-radius:8px;padding:7px 14px;font-family:'DM Mono',monospace;font-size:12px;cursor:grab;user-select:none;color:var(--lavender);transition:all .15s;}
+.drag-chip:hover{border-color:var(--purple);transform:scale(1.04);box-shadow:0 0 12px rgba(168,85,247,.2);}
+.drag-chip:active{cursor:grabbing;transform:scale(.97);}
+.drag-chip.used{opacity:.3;cursor:default;}
+.drop-zone{min-height:52px;border:1.5px dashed rgba(168,85,247,0.25);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;transition:all .2s;background:rgba(168,85,247,0.02);margin:8px 0;}
+.drop-zone.over{border-color:var(--purple);background:rgba(168,85,247,0.07);}
+.placeholder{color:var(--muted);font-size:13px;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:11px 22px;font-size:14px;font-weight:800;cursor:pointer;transition:all .15s;font-family:'Nunito',sans-serif;text-transform:uppercase;letter-spacing:.8px;}
+.btn-purple{background:linear-gradient(135deg,var(--violet),var(--purple));color:#fff;}
+.btn-purple:hover{box-shadow:0 0 24px rgba(168,85,247,.5);transform:translateY(-1px);}
+.btn-cyan{background:linear-gradient(135deg,#0e7490,var(--cyan));color:#000;}
+.btn-cyan:hover{box-shadow:0 0 24px rgba(34,211,238,.4);transform:translateY(-1px);}
+.btn-lime{background:linear-gradient(135deg,#4d7c0f,var(--lime));color:#000;}
+.btn-lime:hover{box-shadow:0 0 20px rgba(163,230,53,.4);transform:translateY(-1px);}
+.btn-gold{background:linear-gradient(135deg,#92400e,var(--gold));color:#000;}
+.btn-gold:hover{box-shadow:0 0 20px rgba(251,191,36,.4);transform:translateY(-1px);}
+.btn-ghost{background:rgba(255,255,255,0.05);color:var(--muted);border:1px solid rgba(255,255,255,0.1);}
+.btn-ghost:hover{background:rgba(168,85,247,0.1);color:var(--purple);}
+.btn:active{transform:scale(.97) translateY(0);}
+.btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none;}
+.nav-btns{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap;}
+
+/* ── SECTION ── */
+.section{display:none;animation:fadeUp .4s ease;}
+.section.active{display:block;}
+.section-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:900;margin-bottom:6px;line-height:1.3;color:var(--lavender);letter-spacing:1px;}
+.section-subtitle{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+
+/* ── BRAIN BREAK ── */
+.brain-break-wrap{
+  background:linear-gradient(135deg,rgba(163,230,53,0.07),rgba(56,189,248,0.07));
+  border:2px solid rgba(163,230,53,0.25);border-radius:24px;
+  padding:32px 24px;margin:20px 0;text-align:center;
+  position:relative;overflow:hidden;
+}
+.brain-break-wrap::before{
+  content:'🧠 BRAIN BREAK TIME!';
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--void);padding:0 16px;
+  font-size:12px;font-weight:900;letter-spacing:3px;
+  color:var(--lime);font-family:'Syne',sans-serif;
+  white-space:nowrap;
+}
+.bb-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:900;color:var(--white);margin-bottom:8px;letter-spacing:2px;}
+.bb-sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+
+/* ── MEMORY GAME ── */
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto 20px;}
+.mem-card{
+  aspect-ratio:1;border-radius:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  background:linear-gradient(135deg,var(--card),var(--card2));
+  border:2px solid rgba(168,85,247,0.2);
+  transition:all .25s;user-select:none;
+  position:relative;overflow:hidden;
+}
+.mem-card::before{
+  content:'?';position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:24px;font-weight:900;
+  color:var(--purple);background:linear-gradient(135deg,var(--card),var(--card2));
+  transition:opacity .2s;border-radius:12px;
+}
+.mem-card.flipped::before{opacity:0;}
+.mem-card.matched{border-color:var(--lime);background:rgba(163,230,53,0.1);cursor:default;}
+.mem-card.matched::before{display:none;}
+.mem-card:hover:not(.matched):not(.flipped){border-color:var(--purple);transform:scale(1.04);box-shadow:0 0 16px rgba(168,85,247,.3);}
+.mem-card.shake{animation:shake .4s ease;}
+
+.bb-stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:16px 0;}
+.bb-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:8px 20px;text-align:center;}
+.bb-stat-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:900;color:var(--gold);}
+.bb-stat-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+
+#bb-message{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--cyan);margin-top:10px;min-height:24px;}
+
+/* ── BOSS ── */
+.boss-wrap{
+  border:2px solid var(--purple);border-radius:20px;padding:28px;
+  margin:20px 0;text-align:center;background:rgba(124,58,237,0.05);
+  position:relative;
+}
+.boss-wrap::before{
+  content:'🌟 GRAND FINALE';position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--void);padding:0 14px;
+  font-size:11px;font-weight:900;letter-spacing:3px;
+  color:var(--gold);white-space:nowrap;font-family:'Syne',sans-serif;
+}
+
+/* ── CONGRATS ── */
+.congrats-banner{
+  border:1px solid var(--gold);border-radius:20px;padding:28px;
+  text-align:center;margin:20px 0;display:none;
+  background:linear-gradient(135deg,rgba(251,191,36,.07),rgba(168,85,247,.07));
+}
+.congrats-banner.show{display:block;animation:popIn .5s ease;}
+
+/* ── SIM ── */
+.sim-input{background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.25);border-radius:10px;padding:10px 16px;font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);width:100%;outline:none;transition:border-color .2s;margin-top:8px;}
+.sim-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.12);}
+.sim-input::placeholder{color:var(--muted);}
+.sim-output{font-family:'DM Mono',monospace;font-size:13px;line-height:2;padding:14px 16px;background:#050310;border-radius:10px;margin:10px 0;min-height:44px;color:#86efac;white-space:pre-wrap;border-left:3px solid var(--purple);}
+
+/* ── SCORE ── */
+.score-card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(251,191,36,.2);border-radius:20px;padding:30px;text-align:center;margin-top:30px;}
+
+/* ── XP POPUP ── */
+.xp-popup{position:fixed;top:80px;right:20px;font-family:'Syne',sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;color:var(--gold);text-shadow:0 0 12px rgba(251,191,36,.6);pointer-events:none;animation:xpFlash 1.2s ease forwards;z-index:200;}
+
+/* ── TICKER ── */
+.ticker{overflow:hidden;background:rgba(168,85,247,0.07);border-top:1px solid rgba(168,85,247,0.12);border-bottom:1px solid rgba(168,85,247,0.12);padding:10px 0;margin:20px 0;}
+.ticker-inner{display:flex;gap:60px;animation:tickerMove 22s linear infinite;white-space:nowrap;}
+.ticker-item{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:3px;color:var(--purple);opacity:.7;}
+@keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── COMPARE TABLE ── */
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0;}
+.cmp-item{background:rgba(168,85,247,0.05);border:1px solid rgba(168,85,247,0.15);border-radius:12px;padding:14px;}
+.cmp-label{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+
+/* ── VISUAL FUNCTION DIAGRAM ── */
+.fn-diagram{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;margin:18px 0;}
+.fn-box{border-radius:14px;padding:14px 20px;text-align:center;font-family:'DM Mono',monospace;font-size:13px;min-width:110px;}
+.fn-box.input{background:rgba(56,189,248,0.1);border:2px solid rgba(56,189,248,0.3);color:var(--sky);}
+.fn-box.func{background:rgba(168,85,247,0.12);border:2px solid rgba(168,85,247,0.35);color:var(--lavender);font-family:'Syne',sans-serif;font-weight:800;font-size:14px;}
+.fn-box.output{background:rgba(163,230,53,0.1);border:2px solid rgba(163,230,53,0.3);color:var(--lime);}
+.fn-arrow{font-size:24px;color:var(--muted);padding:0 10px;align-self:center;}
+.fn-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes purPulse{0%,100%{box-shadow:0 0 10px rgba(168,85,247,.3)}50%{box-shadow:0 0 24px rgba(168,85,247,.7)}}
+@keyframes xpFlash{0%{opacity:0;transform:translateY(-8px) scale(.8)}50%{opacity:1;transform:translateY(-28px) scale(1.05)}100%{opacity:0;transform:translateY(-48px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.float-anim{animation:float 2.8s ease-in-out infinite;}
+code{font-family:'DM Mono',monospace;background:rgba(168,85,247,0.1);border-radius:5px;padding:1px 7px;font-size:.88em;color:var(--lavender);}
+.divider{border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,.15),transparent);margin:22px 0;}
+</style>
+</head>
+<body>
+
+<script>
+// Stars
+for(let i=0;i<30;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2.5+1;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${Math.random()*4+2}s;animation-delay:${Math.random()*5}s;`;
+  document.body.appendChild(s);
+}
+</script>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="hud-logo">🎵 KATSEYE PYTHON ACADEMY</div>
+  <div class="hud-pill">⚡ XP: <span class="val" id="xp-display">0</span></div>
+  <div class="hud-pill">❤️ <span class="lives-val" id="lives-display">♥♥♥</span></div>
+  <div class="hud-pill">LVL <span class="val" id="level-display">1</span></div>
+  <div style="width:100%"><div class="xp-bar-wrap"><div class="xp-bar" id="xp-bar" style="width:0%"></div></div></div>
+</div>
+
+<div class="container">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="ep-tag">Python Quest · Episode 8</div>
+  <div class="band-name float-anim">KATSEYE</div>
+  <div class="band-sub">Python Academy · Functions Edition</div>
+
+  <div class="member-strip">
+    <div class="m-chip">🌸 Manon</div>
+    <div class="m-chip">✨ Daniela</div>
+    <div class="m-chip">🌙 Lara</div>
+    <div class="m-chip">⚡ Yoonchae</div>
+    <div class="m-chip">🔥 Megan</div>
+    <div class="m-chip">💎 Sophia</div>
+  </div>
+
+  <div class="intro-box">
+    <strong style="color:var(--gold);">📻 KATSEYE HAS ENTERED THE CHAT!</strong><br><br>
+    Hey Coder! KatsEye just dropped the ultimate challenge — and it's all about <strong style="color:var(--purple);">Functions</strong>! 🎵<br><br>
+    A function is like a KatsEye routine — you choreograph it ONCE, and then you can perform it <em>as many times as you want!</em> No rewriting the same steps over and over.<br><br>
+    This is a <strong style="color:var(--lime);">LONG lesson</strong> — packed with examples, exercises, and a <strong style="color:var(--cyan);">brain break game</strong> halfway through. Every member of KatsEye teaches you something. Don't skip steps — every part counts! 🚀
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">TOUCH &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">DEBUT &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">1 OF 1 &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">FUNCTIONS &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">DEF &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">PARAMETERS &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">RETURN &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">TOUCH &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">DEBUT &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">1 OF 1 &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">FUNCTIONS &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">DEF &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">PARAMETERS &nbsp;✦&nbsp;</span>
+    <span class="ticker-item">RETURN &nbsp;✦&nbsp;</span>
+  </div>
+</div>
+
+<!-- PROGRESS MAP -->
+<div class="progress-map">
+  <div class="prog-node"><div class="prog-circle current" id="node-1">1</div><div class="prog-label">What is a Function?</div></div>
+  <div class="prog-line" id="line-1"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-2">2</div><div class="prog-label">Parameters</div></div>
+  <div class="prog-line" id="line-2"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-3">🧠</div><div class="prog-label">Brain Break</div></div>
+  <div class="prog-line" id="line-3"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-4">3</div><div class="prog-label">Return</div></div>
+  <div class="prog-line" id="line-4"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-5">4</div><div class="prog-label">Combining it All</div></div>
+  <div class="prog-line" id="line-5"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-6">🏆</div><div class="prog-label">Boss</div></div>
+</div>
+
+<!-- ═══════════════ SECTION 1: WHAT IS A FUNCTION ═══════════════ -->
+<div class="section active" id="sec-1">
+
+  <div class="level-badge bv">🌸 Manon's Lesson — Level 1</div>
+  <div class="section-title">What Even IS a Function?</div>
+  <div class="section-subtitle">Manon says: "A function is like a KatsEye performance. You rehearse it once — then you can perform it anywhere, anytime, with just one line!"</div>
+
+  <div class="attention">
+    🎯 <strong>Before you scroll:</strong> A function lets you write code ONCE and use it MANY TIMES. Without functions, if you wanted to greet 100 fans you'd write <code>print("Hello!")</code> a hundred times. With a function? Just one line!
+  </div>
+
+  <div class="card">
+    <h2>🌸 The Problem Functions Solve</h2>
+    <p>Imagine KatsEye has to introduce themselves at every concert. Without a function — it's a nightmare:</p>
+    <div class="code-block">
+      <span class="cm"># ❌ WITHOUT functions — repeating yourself:</span><br>
+      <span class="fn">print</span>(<span class="str">"Hello! We are KatsEye!"</span>)<br>
+      <span class="fn">print</span>(<span class="str">"Hello! We are KatsEye!"</span>)<br>
+      <span class="fn">print</span>(<span class="str">"Hello! We are KatsEye!"</span>)<br>
+      <span class="cm"># ...and 97 more times 😩</span><br><br>
+      <span class="cm"># ✅ WITH a function — write once, use forever:</span><br>
+      <span class="kw">def</span> <span class="fn2">introduce</span>():<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Hello! We are KatsEye!"</span>)<br><br>
+      <span class="fn2">introduce</span>()  <span class="cm"># use it here</span><br>
+      <span class="fn2">introduce</span>()  <span class="cm"># use it again</span><br>
+      <span class="fn2">introduce</span>()  <span class="cm"># and again!</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✍️ How to WRITE a Function — The Blueprint</h2>
+    <p>Every function has exactly the same structure. Learn this and you'll never forget it:</p>
+    <div class="fn-diagram">
+      <div>
+        <div class="fn-box func">def</div>
+        <div class="fn-label">keyword</div>
+      </div>
+      <div class="fn-arrow">→</div>
+      <div>
+        <div class="fn-box func">name()</div>
+        <div class="fn-label">your name + ()</div>
+      </div>
+      <div class="fn-arrow">→</div>
+      <div>
+        <div class="fn-box func">: then indent</div>
+        <div class="fn-label">colon + tab</div>
+      </div>
+      <div class="fn-arrow">→</div>
+      <div>
+        <div class="fn-box func">your code</div>
+        <div class="fn-label">what it does</div>
+      </div>
+    </div>
+    <div class="code-block">
+      <span class="cm"># DEFINE (create) the function:</span><br>
+      <span class="kw">def</span> <span class="fn2">katseye_chant</span>():<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"🎵 KATSEYE! KATSEYE!"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"The one and only! 🌟"</span>)<br><br>
+      <span class="cm"># CALL (use) the function:</span><br>
+      <span class="fn2">katseye_chant</span>()
+    </div>
+    <div class="callout warn">⭐ <strong>def</strong> is short for "define". It tells Python: "I'm creating a function now." You must DEFINE it before you CALL it!</div>
+    <div class="callout coral">🚨 The code inside the function MUST be indented (press Tab). If it's not indented, Python doesn't know it belongs to the function!</div>
+  </div>
+
+  <!-- QUIZ 1 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 1 — What keyword do you use to CREATE a function?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q1',this,false)">A) function</button>
+      <button class="quiz-option" onclick="checkQuiz('q1',this,true)">B) def</button>
+      <button class="quiz-option" onclick="checkQuiz('q1',this,false)">C) make</button>
+      <button class="quiz-option" onclick="checkQuiz('q1',this,false)">D) create</button>
+    </div>
+    <div class="quiz-feedback" id="q1-feedback"></div>
+  </div>
+
+  <!-- QUIZ 2 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 2 — You wrote <code>def sing():</code> and the code inside. What happens when Python first reads it?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q2',this,false)">A) It runs immediately</button>
+      <button class="quiz-option" onclick="checkQuiz('q2',this,true)">B) It stores it — nothing runs until you call it</button>
+      <button class="quiz-option" onclick="checkQuiz('q2',this,false)">C) It prints "def"</button>
+      <button class="quiz-option" onclick="checkQuiz('q2',this,false)">D) Error</button>
+    </div>
+    <div class="quiz-feedback" id="q2-feedback"></div>
+  </div>
+
+  <!-- MINI CHALLENGE 1 -->
+  <div class="mini-challenge">
+    <p><strong style="color:var(--sky);">⚡ QUICK FIRE 1 — Spot the Bug!</strong><br><br>
+    This function has TWO mistakes. Can you find them both?</p>
+    <div class="code-block" style="border-left-color:var(--coral);">
+      <span class="fn2">katseye_intro</span>():<br>
+      <span class="fn">print</span>(<span class="str">"We are KatsEye!"</span>)
+    </div>
+    <button class="hint-btn" onclick="toggleHint('hm1')">💡 Hint</button>
+    <div class="hint-content" id="hm1">🔑 Bug 1: the function is missing the <code>def</code> keyword at the start.<br>Bug 2: the <code>print</code> line is NOT indented — it needs a Tab before it!</div>
+  </div>
+
+  <!-- MISSION 1 -->
+  <div class="mission">
+    <p><strong style="color:var(--lime);">⚡ MISSION 1 — Write Your First Function!</strong><br><br>
+    KatsEye needs a hype intro for every show. Write a function called <code>hype_intro</code> that prints:<br>
+    🎤 Line 1: <code>"🎵 Ladies and gentlemen..."</code><br>
+    🎤 Line 2: <code>"Please welcome... KATSEYE!"</code><br>
+    🎤 Line 3: <code>"⭐ The one and only!"</code><br><br>
+    Then CALL the function 3 times — like 3 different concerts!
+    </p>
+    <button class="hint-btn" onclick="toggleHint('h1')">💡 Hint</button>
+    <div class="hint-content" id="h1">
+      🔑 <code>def hype_intro():</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<code>print("🎵 Ladies and gentlemen...")</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<code>print("Please welcome... KATSEYE!")</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<code>print("⭐ The one and only!")</code><br><br>
+      Then below (no indent): <code>hype_intro()</code> × 3
+    </div>
+  </div>
+
+  <!-- QUIZ 3 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 3 — How do you CALL (run) a function named <code>dance</code>?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q3',this,false)">A) def dance</button>
+      <button class="quiz-option" onclick="checkQuiz('q3',this,false)">B) run dance()</button>
+      <button class="quiz-option" onclick="checkQuiz('q3',this,true)">C) dance()</button>
+      <button class="quiz-option" onclick="checkQuiz('q3',this,false)">D) call dance</button>
+    </div>
+    <div class="quiz-feedback" id="q3-feedback"></div>
+  </div>
+
+  <!-- DRAG 1 -->
+  <div class="mission" style="border-color:rgba(56,189,248,0.35);">
+    <p><strong style="color:var(--sky);">⚡ MISSION 2 — Drag & Build the Function!</strong><br><br>
+    Drag the pieces into the correct order to build a working function:</p>
+
+    <div class="drag-bank" id="bank1">
+      <div class="drag-chip" id="d1a" draggable="true" ondragstart="dd(event,'d1a','b1')">    print("KatsEye!")</div>
+      <div class="drag-chip" id="d1b" draggable="true" ondragstart="dd(event,'d1b','b1')">def shout():</div>
+      <div class="drag-chip" id="d1c" draggable="true" ondragstart="dd(event,'d1c','b1')">shout()</div>
+      <div class="drag-chip" id="d1d" draggable="true" ondragstart="dd(event,'d1d','b1')">    print("Hello world!")</div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:6px;">Drop here in order:</p>
+    <div class="drop-zone" id="dz1" ondrop="drop(event,'dz1','b1')" ondragover="allowDrop(event)"><span class="placeholder">Drop lines here...</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn btn-purple" onclick="checkDrag('dz1',['d1b','d1d','d1a','d1c'],'df1')">✅ Check</button>
+      <button class="btn btn-ghost" onclick="resetDrag('dz1','b1',['d1a','d1b','d1c','d1d'])">↺ Reset</button>
+    </div>
+    <div id="df1" style="display:none;margin-top:12px;font-size:14px;font-weight:800;line-height:1.6;"></div>
+    <button class="hint-btn" onclick="toggleHint('h1b')">💡 Hint</button>
+    <div class="hint-content" id="h1b">🔑 The DEFINITION (def) must come first. Then the indented body (both prints). Then the call at the bottom with no indent. The two print lines can be in either order!</div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-purple" onclick="goToSection(2)">✨ Next: Parameters →</button>
+  </div>
+</div>
+
+<!-- ═══════════════ SECTION 2: PARAMETERS ═══════════════ -->
+<div class="section" id="sec-2">
+
+  <div class="level-badge bc">✨ Daniela's Lesson — Level 2</div>
+  <div class="section-title">Parameters — Giving Functions Information</div>
+  <div class="section-subtitle">Daniela says: "A function with parameters is like a custom order — same routine, different details each time!"</div>
+
+  <div class="attention">
+    👀 <strong>STOP AND READ:</strong> Right now your functions do the EXACT same thing every time. Parameters let you pass information IN so the function can do something slightly different each call. This is where functions get REALLY powerful!
+  </div>
+
+  <div class="card">
+    <h2>✨ What's a Parameter?</h2>
+    <p>A <strong>parameter</strong> is like a blank slot inside the function brackets. When you call the function, you fill in that blank with a value!</p>
+    <div class="fn-diagram">
+      <div><div class="fn-box input">fan_name</div><div class="fn-label">you pass this in</div></div>
+      <div class="fn-arrow">→</div>
+      <div><div class="fn-box func">greet_fan()</div><div class="fn-label">function uses it</div></div>
+      <div class="fn-arrow">→</div>
+      <div><div class="fn-box output">"Hello Lara!"</div><div class="fn-label">personalised output</div></div>
+    </div>
+    <div class="code-block">
+      <span class="cm"># The parameter is "name" — it's a placeholder!</span><br>
+      <span class="kw">def</span> <span class="fn2">greet_fan</span>(<span class="param">name</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">f"Hello </span><span class="op">{</span><span class="param">name</span><span class="op">}</span><span class="str">! Welcome to the show! 🎵"</span>)<br><br>
+      <span class="cm"># Now call it with different values each time:</span><br>
+      <span class="fn2">greet_fan</span>(<span class="str">"Lara"</span>)    <span class="cm"># → Hello Lara! Welcome to the show! 🎵</span><br>
+      <span class="fn2">greet_fan</span>(<span class="str">"Megan"</span>)   <span class="cm"># → Hello Megan! Welcome to the show! 🎵</span><br>
+      <span class="fn2">greet_fan</span>(<span class="str">"Sophia"</span>)  <span class="cm"># → Hello Sophia! Welcome to the show! 🎵</span>
+    </div>
+    <div class="callout vibe">💜 The name you use inside the brackets (<code>name</code>) is the <strong>parameter</strong>. The value you pass when calling (<code>"Lara"</code>) is the <strong>argument</strong>. They're partners!</div>
+  </div>
+
+  <!-- LIVE DEMO -->
+  <div class="card">
+    <h2>🎤 Live Fan Greeter!</h2>
+    <p>Type a fan's name — watch the function run with your input as the argument:</p>
+    <div class="code-block" style="margin-bottom:10px;font-size:13px;">
+      <span class="kw">def</span> <span class="fn2">greet_fan</span>(<span class="param">name</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">f"Hello {name}! KatsEye loves you! 💜"</span>)<br><br>
+      <span class="fn2">greet_fan</span>(<span class="str">"</span><span id="arg-preview" style="color:var(--amber);">...</span><span class="str">"</span>)
+    </div>
+    <input class="sim-input" id="fan-input" type="text" placeholder="Type a fan's name..." oninput="runGreeter()">
+    <div class="sim-output" id="greeter-output">Type a name above and watch the magic! ✨</div>
+  </div>
+
+  <!-- QUIZ 4 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 4 — What is the parameter in this function?<br>
+    <code>def perform(song_name):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Now performing:", song_name)</code></div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q4',this,false)">A) perform</button>
+      <button class="quiz-option" onclick="checkQuiz('q4',this,false)">B) def</button>
+      <button class="quiz-option" onclick="checkQuiz('q4',this,true)">C) song_name</button>
+      <button class="quiz-option" onclick="checkQuiz('q4',this,false)">D) print</button>
+    </div>
+    <div class="quiz-feedback" id="q4-feedback"></div>
+  </div>
+
+  <div class="card">
+    <h2>🎸 Multiple Parameters — More Customisation!</h2>
+    <p>You can have MORE than one parameter — just separate them with commas!</p>
+    <div class="code-block">
+      <span class="kw">def</span> <span class="fn2">introduce_member</span>(<span class="param">name</span>, <span class="param">role</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">f"Meet </span><span class="op">{</span><span class="param">name</span><span class="op">}</span><span class="str">, KatsEye's </span><span class="op">{</span><span class="param">role</span><span class="op">}</span><span class="str">! ⭐"</span>)<br><br>
+      <span class="fn2">introduce_member</span>(<span class="str">"Manon"</span>, <span class="str">"main vocalist"</span>)<br>
+      <span class="cm"># → Meet Manon, KatsEye's main vocalist! ⭐</span><br><br>
+      <span class="fn2">introduce_member</span>(<span class="str">"Lisa"</span>, <span class="str">"main dancer"</span>)<br>
+      <span class="cm"># → Meet Lisa, KatsEye's main dancer! ⭐</span>
+    </div>
+    <div class="callout tip">🌿 Order matters! The first argument goes to the first parameter, the second to the second. <code>introduce_member("Manon", "vocalist")</code> — "Manon" goes to <code>name</code>, "vocalist" goes to <code>role</code>.</div>
+  </div>
+
+  <!-- QUIZ 5 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 5 — What does this print?<br>
+    <code>def hype(member, city):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(f"{member} rocks {city}!")<br>hype("Yoonchae", "Seoul")</code></div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q5',this,false)">A) member rocks city!</button>
+      <button class="quiz-option" onclick="checkQuiz('q5',this,true)">B) Yoonchae rocks Seoul!</button>
+      <button class="quiz-option" onclick="checkQuiz('q5',this,false)">C) Seoul rocks Yoonchae!</button>
+      <button class="quiz-option" onclick="checkQuiz('q5',this,false)">D) Error</button>
+    </div>
+    <div class="quiz-feedback" id="q5-feedback"></div>
+  </div>
+
+  <!-- MINI CHALLENGE 2 -->
+  <div class="mini-challenge">
+    <p><strong style="color:var(--sky);">⚡ QUICK FIRE 2 — Fix the Call!</strong><br><br>
+    This function needs TWO arguments but the call only passes one. What's missing?</p>
+    <div class="code-block" style="border-left-color:var(--coral);">
+      <span class="kw">def</span> <span class="fn2">score</span>(<span class="param">member</span>, <span class="param">points</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">f"{member} scored {points}!"</span>)<br><br>
+      <span class="fn2">score</span>(<span class="str">"Daniela"</span>)  <span class="cm"># ❌ TypeError!</span>
+    </div>
+    <button class="hint-btn" onclick="toggleHint('hm2')">💡 Hint</button>
+    <div class="hint-content" id="hm2">🔑 The function has TWO parameters: <code>member</code> and <code>points</code>. The call only provides one ("Daniela"). You need to add a second argument: <code>score("Daniela", 100)</code></div>
+  </div>
+
+  <!-- MISSION 3 -->
+  <div class="mission">
+    <p><strong style="color:var(--lime);">⚡ MISSION 3 — The Setlist Announcer!</strong><br><br>
+    Write a function called <code>announce_song</code> that takes TWO parameters: <code>song</code> and <code>member</code>.<br><br>
+    It should print: <code>"🎵 Next up: [song] — performed by [member]!"</code><br><br>
+    Then call it at least 4 times with different KatsEye songs and members!
+    </p>
+    <button class="hint-btn" onclick="toggleHint('h3')">💡 Hint</button>
+    <div class="hint-content" id="h3">
+      🔑 <code>def announce_song(song, member):</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<code>print(f"🎵 Next up: {song} — performed by {member}!")</code><br><br>
+      Then call it: <code>announce_song("Touch", "Manon")</code> etc.
+    </div>
+  </div>
+
+  <!-- QUIZ 6 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 6 — A function has 3 parameters. How many arguments must you pass when calling it?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q6',this,false)">A) 1</button>
+      <button class="quiz-option" onclick="checkQuiz('q6',this,false)">B) 2</button>
+      <button class="quiz-option" onclick="checkQuiz('q6',this,true)">C) 3</button>
+      <button class="quiz-option" onclick="checkQuiz('q6',this,false)">D) As many as you want</button>
+    </div>
+    <div class="quiz-feedback" id="q6-feedback"></div>
+  </div>
+
+  <!-- DRAG 2 -->
+  <div class="mission" style="border-color:rgba(56,189,248,0.35);">
+    <p><strong style="color:var(--sky);">⚡ MISSION 4 — Build the Multi-Parameter Function!</strong><br><br>
+    Drag into the correct order:</p>
+    <div class="drag-bank" id="bank2">
+      <div class="drag-chip" id="d2a" draggable="true" ondragstart="dd(event,'d2a','b2')">    print(f"{name} is {age} years old!")</div>
+      <div class="drag-chip" id="d2b" draggable="true" ondragstart="dd(event,'d2b','b2')">member_info("Sophia", 19)</div>
+      <div class="drag-chip" id="d2c" draggable="true" ondragstart="dd(event,'d2c','b2')">def member_info(name, age):</div>
+    </div>
+    <div class="drop-zone" id="dz2" ondrop="drop(event,'dz2','b2')" ondragover="allowDrop(event)"><span class="placeholder">Drop lines here...</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn btn-purple" onclick="checkDrag('dz2',['d2c','d2a','d2b'],'df2')">✅ Check</button>
+      <button class="btn btn-ghost" onclick="resetDrag('dz2','b2',['d2a','d2b','d2c'])">↺ Reset</button>
+    </div>
+    <div id="df2" style="display:none;margin-top:12px;font-size:14px;font-weight:800;line-height:1.6;"></div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="goToSection(1)">← Back</button>
+    <button class="btn btn-lime" onclick="goToSection(3)">🧠 BRAIN BREAK TIME! →</button>
+  </div>
+</div>
+
+<!-- ═══════════════ SECTION 3: BRAIN BREAK ═══════════════ -->
+<div class="section" id="sec-3">
+
+  <div class="brain-break-wrap">
+    <div class="bb-title">🧠 TIME TO RECHARGE!</div>
+    <div class="bb-sub">Your brain has been WORKING hard. Let's take a 2-minute break — play this KatsEye memory match game before we continue! Find all the matching pairs! 💜</div>
+
+    <div class="bb-stats">
+      <div class="bb-stat"><div class="bb-stat-val" id="bb-moves">0</div><div class="bb-stat-label">Moves</div></div>
+      <div class="bb-stat"><div class="bb-stat-val" id="bb-pairs">0</div><div class="bb-stat-label">Pairs Found</div></div>
+      <div class="bb-stat"><div class="bb-stat-val" id="bb-best">—</div><div class="bb-stat-label">Best Score</div></div>
+    </div>
+
+    <div class="memory-grid" id="memory-grid"></div>
+
+    <div id="bb-message">Click a card to start! 🌟</div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-lime" onclick="initMemoryGame()">🔄 New Game</button>
+      <button class="btn btn-purple" onclick="goToSection(4)" id="continue-btn">Continue Lesson →</button>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="goToSection(2)">← Back to Parameters</button>
+  </div>
+</div>
+
+<!-- ═══════════════ SECTION 4: RETURN ═══════════════ -->
+<div class="section" id="sec-4">
+
+  <div class="level-badge bl">🌙 Lara's Lesson — Level 3</div>
+  <div class="section-title">return — Getting Answers Back!</div>
+  <div class="section-subtitle">Lara says: "print() just shows something on screen. return actually gives you the answer to keep and use later — totally different!"</div>
+
+  <div class="attention">
+    👀 <strong>THIS IS THE MOST IMPORTANT PART.</strong> Lots of students confuse <code>print</code> and <code>return</code>. Read carefully! <code>print</code> shows text on screen. <code>return</code> sends a VALUE back to wherever the function was called, so you can SAVE it or USE it in more code.
+  </div>
+
+  <div class="card">
+    <h2>🌙 print vs return — The Big Difference</h2>
+    <div class="cmp-grid">
+      <div class="cmp-item" style="border-color:rgba(251,113,133,0.3);">
+        <div class="cmp-label" style="color:var(--coral);">📺 print()</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px;">Shows text on screen. That's it. The result disappears after — you can't save it or use it!</div>
+        <div class="code-block" style="font-size:12px;border-left-color:var(--coral);">
+          <span class="kw">def</span> <span class="fn2">add</span>(<span class="param">a</span>, <span class="param">b</span>):<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="param">a</span> + <span class="param">b</span>)<br><br>
+          <span class="var">result</span> = <span class="fn2">add</span>(<span class="num">3</span>, <span class="num">4</span>)<br>
+          <span class="cm"># result is None! 😱</span>
+        </div>
+      </div>
+      <div class="cmp-item" style="border-color:rgba(163,230,53,0.3);">
+        <div class="cmp-label" style="color:var(--lime);">📦 return</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px;">Sends the value BACK. You can save it, use it in more code, pass it to another function!</div>
+        <div class="code-block" style="font-size:12px;border-left-color:var(--lime);">
+          <span class="kw">def</span> <span class="fn2">add</span>(<span class="param">a</span>, <span class="param">b</span>):<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="param">a</span> + <span class="param">b</span><br><br>
+          <span class="var">result</span> = <span class="fn2">add</span>(<span class="num">3</span>, <span class="num">4</span>)<br>
+          <span class="cm"># result is 7! ✅</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎵 Using return in Real Code</h2>
+    <p>Once you return a value, you can save it, print it, use it in maths, pass it to another function — anything!</p>
+    <div class="code-block">
+      <span class="kw">def</span> <span class="fn2">ticket_price</span>(<span class="param">vip</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> <span class="param">vip</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="num">150</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">else</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="num">45</span><br><br>
+      <span class="cm"># Save the returned value:</span><br>
+      <span class="var">my_ticket</span> = <span class="fn2">ticket_price</span>(<span class="kw">True</span>)<br>
+      <span class="fn">print</span>(<span class="var">my_ticket</span>)        <span class="cm"># → 150</span><br><br>
+      <span class="cm"># Use it directly in maths:</span><br>
+      <span class="fn">print</span>(<span class="fn2">ticket_price</span>(<span class="kw">False</span>) * <span class="num">2</span>)  <span class="cm"># → 90</span>
+    </div>
+    <div class="callout warn">⭐ Once Python hits <code>return</code>, it EXITS the function immediately! Any code after <code>return</code> in the same function will NOT run.</div>
+  </div>
+
+  <!-- LIVE RETURN DEMO -->
+  <div class="card">
+    <h2>🎟️ Ticket Price Calculator — Live!</h2>
+    <p>See return in action — the function sends back a value that we then use in more maths:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+      <div>
+        <div class="code-label">Number of tickets</div>
+        <input class="sim-input" id="ticket-count" type="number" min="1" max="20" value="3" oninput="runTicketCalc()">
+      </div>
+      <div>
+        <div class="code-label">VIP or Standard?</div>
+        <select class="sim-input" id="ticket-type" onchange="runTicketCalc()" style="cursor:pointer;">
+          <option value="vip">VIP (£150 each)</option>
+          <option value="standard">Standard (£45 each)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sim-output" id="ticket-output"></div>
+  </div>
+
+  <!-- QUIZ 7 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 7 — What does this save in <code>x</code>?<br>
+    <code>def double(n):<br>&nbsp;&nbsp;&nbsp;&nbsp;return n * 2<br>x = double(6)</code></div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q7',this,false)">A) None</button>
+      <button class="quiz-option" onclick="checkQuiz('q7',this,false)">B) 6</button>
+      <button class="quiz-option" onclick="checkQuiz('q7',this,true)">C) 12</button>
+      <button class="quiz-option" onclick="checkQuiz('q7',this,false)">D) "n * 2"</button>
+    </div>
+    <div class="quiz-feedback" id="q7-feedback"></div>
+  </div>
+
+  <!-- QUIZ 8 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 8 — What is the difference between print() and return inside a function?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q8',this,false)">A) They do exactly the same thing</button>
+      <button class="quiz-option" onclick="checkQuiz('q8',this,false)">B) print() only works inside functions</button>
+      <button class="quiz-option" onclick="checkQuiz('q8',this,true)">C) print() shows on screen; return sends the value back to be used</button>
+      <button class="quiz-option" onclick="checkQuiz('q8',this,false)">D) return shows on screen; print() sends the value back</button>
+    </div>
+    <div class="quiz-feedback" id="q8-feedback"></div>
+  </div>
+
+  <!-- MINI CHALLENGE 3 -->
+  <div class="mini-challenge">
+    <p><strong style="color:var(--sky);">⚡ QUICK FIRE 3 — What's the Output?</strong><br><br>
+    Trace through this code and figure out what prints:</p>
+    <div class="code-block" style="border-left-color:var(--sky);">
+      <span class="kw">def</span> <span class="fn2">get_grade</span>(<span class="param">score</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> <span class="param">score</span> <span class="op">&gt;=</span> <span class="num">90</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">"A"</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">elif</span> <span class="param">score</span> <span class="op">&gt;=</span> <span class="num">70</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">"B"</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">else</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">"C"</span><br><br>
+      <span class="fn">print</span>(<span class="fn2">get_grade</span>(<span class="num">85</span>))
+    </div>
+    <button class="hint-btn" onclick="toggleHint('hm3')">💡 Hint</button>
+    <div class="hint-content" id="hm3">🔑 score is 85. Is 85 >= 90? No. Is 85 >= 70? YES! So it returns "B". Then print() shows it. Answer: <strong>B</strong></div>
+  </div>
+
+  <!-- MISSION 5 -->
+  <div class="mission">
+    <p><strong style="color:var(--lime);">⚡ MISSION 5 — The Score Calculator!</strong><br><br>
+    Write a function called <code>fan_score</code> that:<br>
+    1️⃣ Takes two parameters: <code>streams</code> and <code>votes</code><br>
+    2️⃣ Calculates total = streams + (votes × 2)<br>
+    3️⃣ <code>return</code>s the total<br><br>
+    Then save the returned value and print: <code>"Your fan score is: [total] 🌟"</code>
+    </p>
+    <button class="hint-btn" onclick="toggleHint('h5')">💡 Hint</button>
+    <div class="hint-content" id="h5">
+      🔑 <code>def fan_score(streams, votes):</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<code>total = streams + (votes * 2)</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<code>return total</code><br><br>
+      <code>score = fan_score(500, 100)</code><br>
+      <code>print(f"Your fan score is: {score} 🌟")</code>
+    </div>
+  </div>
+
+  <!-- DRAG 3 -->
+  <div class="mission" style="border-color:rgba(56,189,248,0.35);">
+    <p><strong style="color:var(--sky);">⚡ MISSION 6 — Build the Return Function!</strong><br><br>
+    Drag into the correct order to build a function that returns the longer of two strings:</p>
+    <div class="drag-bank" id="bank3">
+      <div class="drag-chip" id="d3a" draggable="true" ondragstart="dd(event,'d3a','b3')">    else:</div>
+      <div class="drag-chip" id="d3b" draggable="true" ondragstart="dd(event,'d3b','b3')">def longer(a, b):</div>
+      <div class="drag-chip" id="d3c" draggable="true" ondragstart="dd(event,'d3c','b3')">        return b</div>
+      <div class="drag-chip" id="d3d" draggable="true" ondragstart="dd(event,'d3d','b3')">    if len(a) >= len(b):</div>
+      <div class="drag-chip" id="d3e" draggable="true" ondragstart="dd(event,'d3e','b3')">        return a</div>
+    </div>
+    <div class="drop-zone" id="dz3" ondrop="drop(event,'dz3','b3')" ondragover="allowDrop(event)"><span class="placeholder">Drop lines here...</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn btn-purple" onclick="checkDrag('dz3',['d3b','d3d','d3e','d3a','d3c'],'df3')">✅ Check</button>
+      <button class="btn btn-ghost" onclick="resetDrag('dz3','b3',['d3a','d3b','d3c','d3d','d3e'])">↺ Reset</button>
+    </div>
+    <div id="df3" style="display:none;margin-top:12px;font-size:14px;font-weight:800;line-height:1.6;"></div>
+    <button class="hint-btn" onclick="toggleHint('h5b')">💡 Hint</button>
+    <div class="hint-content" id="h5b">🔑 First define the function. Then check the if condition. Then return a (inside the if). Then the else. Then return b (inside the else).</div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="goToSection(3)">← Back</button>
+    <button class="btn btn-purple" onclick="goToSection(5)">⚡ Next: Putting it All Together →</button>
+  </div>
+</div>
+
+<!-- ═══════════════ SECTION 5: COMBINING EVERYTHING ═══════════════ -->
+<div class="section" id="sec-5">
+
+  <div class="level-badge bg">⚡ Yoonchae + Megan's Lesson — Level 4</div>
+  <div class="section-title">Combining def + Parameters + return</div>
+  <div class="section-subtitle">Yoonchae says: "Now you know ALL three parts — let's put them together like a full KatsEye performance!"</div>
+
+  <div class="attention">
+    👀 <strong>ALMOST THERE!</strong> You know: <strong style="color:var(--purple);">def</strong> (create), <strong style="color:var(--amber);">parameters</strong> (pass info in), <strong style="color:var(--sky);">return</strong> (get answer out). Now let's use ALL THREE together in real programs!
+  </div>
+
+  <div class="card">
+    <h2>⚡ The Full Power Combo</h2>
+    <div class="code-block">
+      <span class="cm"># A complete function with EVERYTHING:</span><br>
+      <span class="kw">def</span> <span class="fn2">concert_earnings</span>(<span class="param">tickets_sold</span>, <span class="param">price</span>, <span class="param">vip_bonus</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">base</span> = <span class="param">tickets_sold</span> <span class="op">*</span> <span class="param">price</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">total</span> = <span class="var">base</span> <span class="op">+</span> <span class="param">vip_bonus</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="var">total</span><br><br>
+      <span class="cm"># Call it and use the result:</span><br>
+      <span class="var">london_show</span> = <span class="fn2">concert_earnings</span>(<span class="num">500</span>, <span class="num">45</span>, <span class="num">2000</span>)<br>
+      <span class="var">seoul_show</span>  = <span class="fn2">concert_earnings</span>(<span class="num">1200</span>, <span class="num">60</span>, <span class="num">5000</span>)<br><br>
+      <span class="fn">print</span>(<span class="str">f"London: £{london_show}"</span>)  <span class="cm"># → London: £24500</span><br>
+      <span class="fn">print</span>(<span class="str">f"Seoul: £{seoul_show}"</span>)   <span class="cm"># → Seoul: £77000</span><br>
+      <span class="fn">print</span>(<span class="str">f"Total: £{london_show + seoul_show}"</span>)
+    </div>
+    <div class="callout vibe">💜 Notice how you can call the SAME function multiple times with different arguments and reuse the results in new calculations. This is the real power of functions!</div>
+  </div>
+
+  <!-- LIVE CONCERT CALC -->
+  <div class="card">
+    <h2>🎪 KatsEye Concert Earnings — Interactive!</h2>
+    <p>Fill in the details for two shows — the function calculates both and compares them:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div class="code-label" style="color:var(--sky);margin-bottom:8px;">Show 1</div>
+        <input class="sim-input" id="c1-tickets" type="number" value="800" placeholder="Tickets" oninput="runConcertCalc()">
+        <input class="sim-input" id="c1-price" type="number" value="50" placeholder="Price £" oninput="runConcertCalc()" style="margin-top:8px;">
+        <input class="sim-input" id="c1-vip" type="number" value="3000" placeholder="VIP Bonus £" oninput="runConcertCalc()" style="margin-top:8px;">
+      </div>
+      <div>
+        <div class="code-label" style="color:var(--purple);margin-bottom:8px;">Show 2</div>
+        <input class="sim-input" id="c2-tickets" type="number" value="1500" placeholder="Tickets" oninput="runConcertCalc()">
+        <input class="sim-input" id="c2-price" type="number" value="65" placeholder="Price £" oninput="runConcertCalc()" style="margin-top:8px;">
+        <input class="sim-input" id="c2-vip" type="number" value="8000" placeholder="VIP Bonus £" oninput="runConcertCalc()" style="margin-top:8px;">
+      </div>
+    </div>
+    <div class="sim-output" id="concert-output" style="margin-top:14px;"></div>
+  </div>
+
+  <!-- QUIZ 9 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 9 — What does this print?<br>
+    <code>def shout(word):<br>&nbsp;&nbsp;&nbsp;&nbsp;return word.upper() + "!!!"<br>msg = shout("katseye")<br>print(msg)</code></div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q9',this,false)">A) katseye</button>
+      <button class="quiz-option" onclick="checkQuiz('q9',this,true)">B) KATSEYE!!!</button>
+      <button class="quiz-option" onclick="checkQuiz('q9',this,false)">C) word.upper()!!!</button>
+      <button class="quiz-option" onclick="checkQuiz('q9',this,false)">D) None</button>
+    </div>
+    <div class="quiz-feedback" id="q9-feedback"></div>
+  </div>
+
+  <!-- QUIZ 10 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🎵 QUIZ 10 — Can you use the RETURNED value of one function as the ARGUMENT of another?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q10',this,true)">A) Yes! That's totally valid Python</button>
+      <button class="quiz-option" onclick="checkQuiz('q10',this,false)">B) No, functions can't talk to each other</button>
+      <button class="quiz-option" onclick="checkQuiz('q10',this,false)">C) Only if they have the same name</button>
+      <button class="quiz-option" onclick="checkQuiz('q10',this,false)">D) Only with print()</button>
+    </div>
+    <div class="quiz-feedback" id="q10-feedback"></div>
+  </div>
+
+  <!-- MINI CHALLENGE 4 -->
+  <div class="mini-challenge">
+    <p><strong style="color:var(--sky);">⚡ QUICK FIRE 4 — How Many Things Wrong?</strong><br><br>
+    This code has 2 main bugs. Can you spot them?</p>
+    <div class="code-block" style="border-left-color:var(--coral);">
+      <span class="fn2">make_chant</span>(<span class="param">word</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(word + <span class="str">"!"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;return word<br><br>
+      result = make_chant(<span class="str">"KATSEYE"</span>)<br>
+      <span class="fn">print</span>(result)<br>
+    </div>
+    <button class="hint-btn" onclick="toggleHint('hm4')">💡 Hint</button>
+    <div class="hint-content" id="hm4">
+      🔑 Bug 1: missing <code>def</code> keyword before <code>make_chant</code><br>
+      Bug 2: both <code>print</code> and <code>return</code> are not indented — they need to be inside the function body with proper indentation!
+    </div>
+  </div>
+
+  <!-- MISSION 7 - BIG ONE -->
+  <div class="mission">
+    <p><strong style="color:var(--lime);">⚡ MISSION 7 — The Fan Card Generator!</strong><br><br>
+    This is a BIG mission — take your time! Write THREE functions:<br><br>
+    1️⃣ <code>make_username(name)</code> — takes a name, returns it lowercase with "blink_" in front<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;Example: <code>make_username("Sophia")</code> → <code>"blink_sophia"</code><br><br>
+    2️⃣ <code>fan_level(streams)</code> — takes a number of streams, returns:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;"Bronze" if under 100, "Silver" if 100–499, "Gold" if 500+<br><br>
+    3️⃣ <code>print_fan_card(name, streams)</code> — calls BOTH functions above and prints a fan card like:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<code>🌟 FAN CARD 🌟</code><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<code>Username: blink_sophia</code><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<code>Level: Gold 🏆</code>
+    </p>
+    <button class="hint-btn" onclick="toggleHint('h7')">💡 Hint</button>
+    <div class="hint-content" id="h7">
+      🔑 Function 1: <code>def make_username(name): return "blink_" + name.lower()</code><br><br>
+      Function 2: <code>def fan_level(streams):</code><br>
+      &nbsp;&nbsp;<code>if streams >= 500: return "Gold 🏆"</code><br>
+      &nbsp;&nbsp;<code>elif streams >= 100: return "Silver 🥈"</code><br>
+      &nbsp;&nbsp;<code>else: return "Bronze 🥉"</code><br><br>
+      Function 3: <code>def print_fan_card(name, streams):</code><br>
+      &nbsp;&nbsp;<code>u = make_username(name)</code><br>
+      &nbsp;&nbsp;<code>lvl = fan_level(streams)</code><br>
+      &nbsp;&nbsp;<code>print(f"🌟 FAN CARD 🌟\nUsername: {u}\nLevel: {lvl}")</code>
+    </div>
+  </div>
+
+  <!-- MISSION 8 -->
+  <div class="mission">
+    <p><strong style="color:var(--lime);">⚡ MISSION 8 — The Chant Builder!</strong><br><br>
+    Write a function called <code>build_chant(name, times)</code> that:<br>
+    1️⃣ Takes a name and a number of times<br>
+    2️⃣ Uses a loop inside the function to print the name that many times<br>
+    3️⃣ Returns a string: <code>"Chant complete! [name] said [times] times!"</code><br><br>
+    Call it with <code>build_chant("KATSEYE", 5)</code> and print the returned value!
+    </p>
+    <button class="hint-btn" onclick="toggleHint('h8')">💡 Hint</button>
+    <div class="hint-content" id="h8">
+      🔑 <code>def build_chant(name, times):</code><br>
+      &nbsp;&nbsp;<code>for i in range(times):</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<code>print(name + "!")</code><br>
+      &nbsp;&nbsp;<code>return f"Chant complete! {name} said {times} times!"</code><br><br>
+      <code>result = build_chant("KATSEYE", 5)</code><br>
+      <code>print(result)</code>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="goToSection(4)">← Back</button>
+    <button class="btn btn-gold" onclick="goToSection(6)">🏆 FINAL BOSS →</button>
+  </div>
+</div>
+
+<!-- ═══════════════ SECTION 6: BOSS ═══════════════ -->
+<div class="section" id="sec-6">
+
+  <div class="level-badge bw">🏆 Sophia's Final Challenge — Level 5</div>
+
+  <div class="boss-wrap">
+    <div style="font-size:52px;margin-bottom:12px;" class="float-anim">🌟</div>
+    <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:900;letter-spacing:3px;color:var(--gold);margin-bottom:10px;">SOPHIA'S FINAL TEST</div>
+    <p style="font-size:14px;color:var(--muted);line-height:1.7;">Sophia says: "Functions are your superpower — but only if you TRULY understand them. Answer all 5 challenges to earn your <span style="color:var(--gold)">🏆 KatsEye Coder Badge</span>!" 💜</p>
+  </div>
+
+  <!-- CHEAT SHEET -->
+  <div class="card">
+    <h2>⚡ Quick Recap — The 3 Parts of a Function</h2>
+    <div class="code-block">
+      <span class="cm"># 1. DEF — creates the function</span><br>
+      <span class="cm"># 2. PARAMETERS — info passed in (in brackets)</span><br>
+      <span class="cm"># 3. RETURN — sends a value back out</span><br><br>
+      <span class="kw">def</span> <span class="fn2">my_function</span>(<span class="param">param1</span>, <span class="param">param2</span>):  <span class="cm"># ← def + params</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">result</span> = <span class="param">param1</span> + <span class="param">param2</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="var">result</span>             <span class="cm"># ← return</span><br><br>
+      <span class="var">answer</span> = <span class="fn2">my_function</span>(<span class="num">10</span>, <span class="num">20</span>)    <span class="cm"># ← call with arguments</span><br>
+      <span class="fn">print</span>(<span class="var">answer</span>)                  <span class="cm"># → 30</span>
+    </div>
+  </div>
+
+  <!-- BOSS Q1 -->
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🌟 BOSS 1 — What is printed?<br>
+    <code>def multiply(x, y):<br>&nbsp;&nbsp;&nbsp;&nbsp;return x * y<br>print(multiply(4, 5))</code></div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b1',this,false)">A) x * y</button>
+      <button class="quiz-option" onclick="checkBoss('b1',this,false)">B) 9</button>
+      <button class="quiz-option" onclick="checkBoss('b1',this,true)">C) 20</button>
+      <button class="quiz-option" onclick="checkBoss('b1',this,false)">D) None</button>
+    </div>
+    <div class="quiz-feedback" id="b1-feedback"></div>
+  </div>
+
+  <!-- BOSS Q2 -->
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🌟 BOSS 2 — Which is the correct way to define a function called <code>cheer</code> with one parameter <code>team</code>?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b2',this,false)">A) <code>function cheer(team):</code></button>
+      <button class="quiz-option" onclick="checkBoss('b2',this,true)">B) <code>def cheer(team):</code></button>
+      <button class="quiz-option" onclick="checkBoss('b2',this,false)">C) <code>def cheer team:</code></button>
+      <button class="quiz-option" onclick="checkBoss('b2',this,false)">D) <code>define cheer(team):</code></button>
+    </div>
+    <div class="quiz-feedback" id="b2-feedback"></div>
+  </div>
+
+  <!-- BOSS Q3 -->
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🌟 BOSS 3 — A function uses <code>print(result)</code> instead of <code>return result</code>. What happens when you do <code>x = my_func(5)</code>?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b3',this,false)">A) x gets the calculated value</button>
+      <button class="quiz-option" onclick="checkBoss('b3',this,true)">B) x is None — print doesn't send a value back</button>
+      <button class="quiz-option" onclick="checkBoss('b3',this,false)">C) Error</button>
+      <button class="quiz-option" onclick="checkBoss('b3',this,false)">D) x gets the string "result"</button>
+    </div>
+    <div class="quiz-feedback" id="b3-feedback"></div>
+  </div>
+
+  <!-- BOSS Q4 -->
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🌟 BOSS 4 — What does this output?<br>
+    <code>def greet(name, emoji):<br>&nbsp;&nbsp;&nbsp;&nbsp;return f"Hi {name} {emoji}"<br>a = greet("Megan", "🔥")<br>b = greet("Lara", "🌙")<br>print(a + " and " + b)</code></div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b4',this,true)">A) Hi Megan 🔥 and Hi Lara 🌙</button>
+      <button class="quiz-option" onclick="checkBoss('b4',this,false)">B) Hi name emoji and Hi name emoji</button>
+      <button class="quiz-option" onclick="checkBoss('b4',this,false)">C) Error</button>
+      <button class="quiz-option" onclick="checkBoss('b4',this,false)">D) Hi Megan 🔥Hi Lara 🌙</button>
+    </div>
+    <div class="quiz-feedback" id="b4-feedback"></div>
+  </div>
+
+  <!-- BOSS Q5 -->
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🌟 BOSS 5 — What is TRUE about functions?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b5',this,false)">A) You must always use return</button>
+      <button class="quiz-option" onclick="checkBoss('b5',this,false)">B) Functions run as soon as you define them</button>
+      <button class="quiz-option" onclick="checkBoss('b5',this,true)">C) You define once, then call as many times as you want</button>
+      <button class="quiz-option" onclick="checkBoss('b5',this,false)">D) Functions can only have one parameter</button>
+    </div>
+    <div class="quiz-feedback" id="b5-feedback"></div>
+  </div>
+
+  <!-- FINAL MISSION -->
+  <div class="mission" style="border-color:rgba(251,191,36,.5);">
+    <p><strong style="color:var(--gold);">🏆 FINAL MISSION — The KatsEye Show Runner!</strong><br><br>
+    Build a complete show management program with FOUR functions:<br><br>
+    1️⃣ <code>calc_revenue(tickets, price)</code> → returns tickets × price<br>
+    2️⃣ <code>is_sold_out(tickets_left)</code> → returns True if tickets_left == 0, else False<br>
+    3️⃣ <code>set_status(tickets_left)</code> → returns "SOLD OUT 🎫" or "Tickets available ✅"<br>
+    4️⃣ <code>show_report(city, tickets, price, tickets_left)</code> → calls ALL 3 above and prints a full report<br><br>
+    Call <code>show_report</code> for 2 different cities!
+    </p>
+    <button class="hint-btn" onclick="toggleHint('hf')">💡 Hint</button>
+    <div class="hint-content" id="hf">
+      🔑 Function 4 is the "boss function" that calls the others:<br>
+      <code>def show_report(city, tickets, price, tickets_left):</code><br>
+      &nbsp;&nbsp;<code>rev = calc_revenue(tickets, price)</code><br>
+      &nbsp;&nbsp;<code>status = set_status(tickets_left)</code><br>
+      &nbsp;&nbsp;<code>print(f"🎵 {city} Show")</code><br>
+      &nbsp;&nbsp;<code>print(f"Revenue: £{rev}")</code><br>
+      &nbsp;&nbsp;<code>print(f"Status: {status}")</code>
+    </div>
+  </div>
+
+  <!-- VICTORY -->
+  <div class="congrats-banner" id="victory-banner">
+    <div style="font-size:56px;margin-bottom:12px;" class="float-anim">🏆</div>
+    <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:900;letter-spacing:3px;color:var(--gold);">KATSEYE CODER BADGE EARNED!</div>
+    <div style="margin-top:12px;font-size:15px;color:var(--muted);line-height:1.7;">You mastered <code>def</code>, parameters, arguments, and <code>return</code> — KatsEye is proud! 🌟 You are officially a Function Queen!</div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="goToSection(5)">← Back</button>
+  </div>
+</div>
+
+<!-- SCORE CARD -->
+<div class="score-card">
+  <div style="font-family:'Syne',sans-serif;font-size:11px;letter-spacing:3px;color:var(--muted);margin-bottom:10px;">YOUR SCORE</div>
+  <div style="font-family:'DM Mono',monospace;font-size:50px;color:var(--gold);text-shadow:0 0 24px rgba(251,191,36,.4);" id="final-xp">0</div>
+  <div style="font-size:12px;color:var(--muted);margin-top:4px;">XP Earned</div>
+  <div id="rank-display" style="margin-top:14px;font-family:'Syne',sans-serif;font-size:16px;font-weight:900;letter-spacing:2px;color:var(--purple);"></div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+/* ── STATE ── */
+let xp=0,lives=3,level=1;
+const maxXP=720;
+let bossAnswers={},bossCorrect=0;
+const dragOrders={};
+
+/* ── HUD ── */
+function gainXP(n){
+  xp+=n;
+  document.getElementById('xp-display').textContent=xp;
+  document.getElementById('final-xp').textContent=xp;
+  document.getElementById('xp-bar').style.width=Math.min(xp/maxXP*100,100)+'%';
+  showXPPopup('+'+n+' XP ✨');
+  level=Math.max(1,Math.floor(xp/80)+1);
+  document.getElementById('level-display').textContent=level;
+  updateRank();
+}
+function loseLife(){
+  if(lives>0)lives--;
+  const h=['💀','♥','♥♥','♥♥♥'];
+  document.getElementById('lives-display').textContent=h[lives];
+}
+function showXPPopup(txt){
+  const el=document.createElement('div');el.className='xp-popup';el.textContent=txt;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1300);
+}
+function updateRank(){
+  const ranks=[[0,'🎵 Trainee'],[100,'⭐ KatsEye Fan'],[250,'💜 Super Fan'],[400,'💎 Starlite'],[600,'🏆 KATSEYE CODER!']];
+  let r=ranks[0][1];
+  for(const [t,l] of ranks)if(xp>=t)r=l;
+  document.getElementById('rank-display').textContent=r;
+}
+
+/* ── NAV ── */
+function goToSection(n){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  updateProgressMap(n);
+  gainXP(10);
+  if(n===3)initMemoryGame();
+}
+function updateProgressMap(cur){
+  for(let i=1;i<=6;i++){
+    const nd=document.getElementById('node-'+i),ln=document.getElementById('line-'+i);
+    if(i<cur){
+      nd&&(nd.className='prog-circle done');
+      ln&&(ln.className='prog-line done');
+    }else if(i===cur){
+      nd&&(nd.className='prog-circle current');
+    }else{
+      nd&&(nd.className='prog-circle');
+      if(ln)ln.className='prog-line';
+    }
+  }
+}
+
+/* ── HINT ── */
+function toggleHint(id){document.getElementById(id).classList.toggle('visible');}
+
+/* ── QUIZ DATA ── */
+const QF={
+  q1:{ok:'✨ YES! def is the magic keyword that creates a function!',fail:'❌ The keyword is def — short for "define". You must use this exact word!'},
+  q2:{ok:'🌟 Exactly! Defining only STORES the function. Nothing runs until you CALL it!',fail:'❌ Defining a function is like writing a recipe — nothing cooks until you actually make it! Call it to run it.'},
+  q3:{ok:'⚡ Correct! name() with brackets is how you call/run a function!',fail:'❌ To CALL a function you write its name with brackets: dance(). No "run" or "call" keywords!'},
+  q4:{ok:'💜 Perfect! song_name is the parameter — it\'s the placeholder inside the brackets of def!',fail:'❌ The parameter is the name inside the def brackets — that\'s song_name. Not the function name or keyword!'},
+  q5:{ok:'🌸 Yes! "Yoonchae" goes to member, "Seoul" goes to city. Order matters!',fail:'❌ Arguments go in order: "Yoonchae" → member, "Seoul" → city. So it prints Yoonchae rocks Seoul!'},
+  q6:{ok:'🎵 Correct! You must pass EXACTLY as many arguments as there are parameters!',fail:'❌ Parameters and arguments must match in number. 3 parameters = 3 arguments required!'},
+  q7:{ok:'⭐ YES! double(6) returns 6*2=12. That 12 gets saved in x!',fail:'❌ return sends back the calculated value. return n*2 with n=6 gives 12. x saves that 12!'},
+  q8:{ok:'💎 Exactly! print just displays. return sends the value BACK to be used!',fail:'❌ Big difference: print = show on screen and forget. return = send value back so you can save/use it!'},
+  q9:{ok:'🔥 PERFECT! shout("katseye") returns "katseye".upper() + "!!!" = "KATSEYE!!!"',fail:'❌ .upper() makes it all caps. Then + "!!!" adds the exclamation marks. Result: KATSEYE!!!'},
+  q10:{ok:'🌟 Yes! You can pass returned values anywhere — as arguments, in maths, anywhere!',fail:'❌ Functions can absolutely work together! The return value is just a value — use it anywhere!'}
+};
+const BF={
+  b1:{ok:'⚡ 4 × 5 = 20. The function returns 20 and print shows it!',fail:'❌ multiply(4, 5) returns 4*5=20. print() displays that 20!'},
+  b2:{ok:'✨ def cheer(team): — def keyword, name, (parameter), colon. Perfect!',fail:'❌ Python uses def, not function or define. The parameter goes in brackets. Don\'t forget the colon!'},
+  b3:{ok:'💜 Correct! print() has no return value — it gives back None. x becomes None!',fail:'❌ print() just shows things. It doesn\'t return a value. So x = my_func() gives x = None when you use print inside!'},
+  b4:{ok:'🌟 Both functions return strings, then + joins them with " and " in the middle!',fail:'❌ a = "Hi Megan 🔥", b = "Hi Lara 🌙". Then a + " and " + b = "Hi Megan 🔥 and Hi Lara 🌙"!'},
+  b5:{ok:'🏆 That\'s the golden rule! Write once, call as many times as needed!',fail:'❌ return is optional. Functions run only when CALLED. Parameters can be as many as needed. But write once, call many — that\'s always true!'}
+};
+
+function checkQuiz(id,btn,correct){
+  btn.parentElement.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);
+  const fb=document.getElementById(id+'-feedback');fb.classList.add('show');
+  if(correct){btn.classList.add('correct');fb.classList.add('ok');fb.innerHTML=QF[id].ok+' <span class="xp-burst">+20 XP</span>';gainXP(20);}
+  else{btn.classList.add('wrong');fb.classList.add('fail');fb.textContent=QF[id].fail;loseLife();}
+}
+function checkBoss(id,btn,correct){
+  btn.parentElement.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);
+  const fb=document.getElementById(id+'-feedback');fb.classList.add('show');
+  if(correct&&!bossAnswers[id]){
+    btn.classList.add('correct');fb.classList.add('ok');fb.innerHTML=BF[id].ok+' <span class="xp-burst">+40 XP</span>';
+    gainXP(40);bossAnswers[id]=true;bossCorrect++;
+    if(bossCorrect>=4)setTimeout(()=>document.getElementById('victory-banner').classList.add('show'),600);
+  }else if(!correct){btn.classList.add('wrong');fb.classList.add('fail');fb.textContent=BF[id].fail;loseLife();}
+}
+
+/* ── DRAG DROP ── */
+const dropContents={};
+
+function dd(e,id,bank){e.dataTransfer.setData('text/plain',id);e.dataTransfer.setData('bank',bank);}
+function allowDrop(e){e.preventDefault();e.currentTarget.classList.add('over');}
+function drop(e,zoneId,bankId){
+  e.preventDefault();
+  const zone=document.getElementById(zoneId);zone.classList.remove('over');
+  const id=e.dataTransfer.getData('text/plain');
+  const chip=document.getElementById(id);
+  if(!chip||chip.classList.contains('used'))return;
+  if(zone.querySelector('.placeholder'))zone.innerHTML='';
+  const clone=chip.cloneNode(true);
+  clone.removeAttribute('draggable');clone.style.cursor='default';clone.onclick=null;
+  clone.ondragstart=null;
+  zone.appendChild(clone);
+  if(!dropContents[zoneId])dropContents[zoneId]=[];
+  dropContents[zoneId].push(id);
+  chip.classList.add('used');
+}
+function checkDrag(zoneId,correct,fbId){
+  const fb=document.getElementById(fbId);fb.style.display='block';
+  const actual=dropContents[zoneId]||[];
+  let ok=false;
+  if(zoneId==='dz1'){
+    // Allow flexible body order for drag1
+    ok=actual[0]==='d1b'&&actual[actual.length-1]==='d1c'&&actual.includes('d1d')&&actual.includes('d1a');
+  } else {
+    ok=JSON.stringify(actual)===JSON.stringify(correct);
+  }
+  if(ok){
+    fb.style.color='var(--lime)';
+    fb.innerHTML='✅ FLAWLESS! Perfect order! <span class="xp-burst">+30 XP</span>';gainXP(30);
+  }else{
+    fb.style.color='var(--coral)';
+    fb.textContent='❌ Not quite! Think about the order: define first, body next (indented), call last (no indent).';loseLife();
+  }
+}
+function resetDrag(zoneId,bankId,ids){
+  dropContents[zoneId]=[];
+  const zone=document.getElementById(zoneId);
+  zone.innerHTML='<span class="placeholder">Drop lines here...</span>';
+  ids.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('used');});
+  const fbId='df'+zoneId.replace('dz','');
+  const fb=document.getElementById(fbId);
+  if(fb)fb.style.display='none';
+}
+
+/* ── LIVE DEMOS ── */
+function runGreeter(){
+  const name=document.getElementById('fan-input').value||'...';
+  document.getElementById('arg-preview').textContent=name;
+  document.getElementById('greeter-output').textContent=name==='...'
+    ?'Type a name above and watch the magic! ✨'
+    :`Hello ${name}! KatsEye loves you! 💜`;
+}
+
+function runTicketCalc(){
+  const n=parseInt(document.getElementById('ticket-count').value)||1;
+  const type=document.getElementById('ticket-type').value;
+  const price=type==='vip'?150:45;
+  const total=n*price;
+  document.getElementById('ticket-output').textContent=
+    `> def ticket_price(vip):\n>     return 150 if vip else 45\n>\n> price = ticket_price(${type==='vip'?'True':'False'})  →  £${price}\n> total = ${n} × £${price}  =  £${total.toLocaleString()}\n\n🎟️ ${n} ${type.toUpperCase()} ticket${n>1?'s':''} = £${total.toLocaleString()}`;
+}
+
+function runConcertCalc(){
+  const get=id=>parseFloat(document.getElementById(id).value)||0;
+  const r1=get('c1-tickets')*get('c1-price')+get('c1-vip');
+  const r2=get('c2-tickets')*get('c2-price')+get('c2-vip');
+  let winner;
+  if(r1>r2) winner='Show 1';
+  else if(r2>r1) winner='Show 2';
+  else winner='It\'s a tie!';
+  document.getElementById('concert-output').textContent=
+    `> concert_earnings(${get('c1-tickets')}, ${get('c1-price')}, ${get('c1-vip')})  →  £${r1.toLocaleString()}\n> concert_earnings(${get('c2-tickets')}, ${get('c2-price')}, ${get('c2-vip')})  →  £${r2.toLocaleString()}\n\n🏆 Winner: ${winner}\n💰 Total combined: £${(r1+r2).toLocaleString()}`;
+}
+
+/* ── MEMORY GAME ── */
+const emojis=['🌟','💜','🎵','⚡','🌸','💎','🔥','🌙'];
+let memCards=[],flipped=[],matched=0,moves=0,memLocked=false,bestScore=null;
+
+function initMemoryGame(){
+  const pairs=[...emojis,...emojis];
+  for(let i=pairs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pairs[i],pairs[j]]=[pairs[j],pairs[i]];}
+  memCards=pairs;flipped=[];matched=0;moves=0;memLocked=false;
+  document.getElementById('bb-moves').textContent=0;
+  document.getElementById('bb-pairs').textContent=0;
+  document.getElementById('bb-message').textContent='Click a card to start! 🌟';
+  const grid=document.getElementById('memory-grid');
+  grid.innerHTML='';
+  pairs.forEach((em,i)=>{
+    const card=document.createElement('div');
+    card.className='mem-card';card.dataset.emoji=em;card.dataset.index=i;
+    card.textContent=em;card.onclick=()=>flipCard(card);
+    grid.appendChild(card);
+  });
+}
+
+function flipCard(card){
+  if(memLocked||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+  card.classList.add('flipped');
+  flipped.push(card);
+  if(flipped.length===2){
+    moves++;
+    document.getElementById('bb-moves').textContent=moves;
+    memLocked=true;
+    setTimeout(checkMatch,700);
+  }
+}
+
+function checkMatch(){
+  const [a,b]=flipped;
+  if(a.dataset.emoji===b.dataset.emoji){
+    a.classList.add('matched');b.classList.add('matched');
+    matched++;
+    document.getElementById('bb-pairs').textContent=matched;
+    document.getElementById('bb-message').textContent=['✨ Match!','💜 Found one!','🌟 Yes!','🎵 Nice!'][Math.floor(Math.random()*4)];
+    if(matched===8){
+      if(bestScore===null||moves<bestScore){
+        bestScore=moves;
+        document.getElementById('bb-best').textContent=moves;
+      }
+      document.getElementById('bb-message').textContent=`🏆 All matched in ${moves} moves! Amazing! +50 XP!`;
+      gainXP(50);
+    }
+  }else{
+    a.classList.add('shake');b.classList.add('shake');
+    document.getElementById('bb-message').textContent=['Not quite...','Keep trying! 💜','So close!'][Math.floor(Math.random()*3)];
+    setTimeout(()=>{a.classList.remove('flipped','shake');b.classList.remove('flipped','shake');},500);
+  }
+  flipped=[];memLocked=false;
+}
+
+/* ── INIT ── */
+runTicketCalc();
+runConcertCalc();
+updateRank();
+</script>
+</body>
+</html>
